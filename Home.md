@@ -45,7 +45,7 @@ $ tree
 ├── config
 │   └── jobs.template.yml
 ├── seqc-submit.sh
-└── seqc_submit_multiple_jobs.py
+└── seqc_submit_mjobs.py
 
 1 directory, 3 files
 ```
@@ -103,7 +103,7 @@ jobs:
 ### Job Submission
 
 ```bash
-$ python seqc_submit_multiple_jobs.py \
+$ python seqc_submit_mjobs.py \
     --pem ~/dpeerlab-chunj.pem \
     --config config/jobs.yml
 ```
