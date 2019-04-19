@@ -4,6 +4,10 @@
 
 Install [Docker](https://www.docker.com/get-started) version 2 (Engine version 18+).
 
+### Python
+
+Have Python 3 on your computer.
+
 ### AWS Credentials
 
 Configure AWS credentials:
