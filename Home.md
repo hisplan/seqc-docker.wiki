@@ -105,6 +105,6 @@ jobs:
 ```bash
 $ python seqc_submit_multiple_jobs.py \
     --pem ~/dpeerlab-chunj.pem \
-    --config config/jobs.yaml
+    --config config/jobs.yml
 ```
 
