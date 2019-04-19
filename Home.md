@@ -53,7 +53,7 @@ $ tree
 Get the docker container:
 
 ```bash
-$ docker pull hisplan/seqc:0.2.3-alpha.2
+$ docker pull hisplan/seqc:0.2.3-alpha.3
 ```
 
 ## How to Submit Multiple Jobs (Multiple Samples)
