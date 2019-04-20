@@ -31,10 +31,11 @@ _Note that the steps described here are only tested on Mac._
 Download and decompress the package:
 
 ```bash
-$ aws s3 cp s3://dp-lab-home/software/seqc-0.2.3-alpha.3.tar.gz .
-$ mkdir seqc-0.2.3-alpha.3
-$ tar xzf seqc-0.2.3-alpha.3.tar.gz -C seqc-0.2.3-alpha.3
-$ cd seqc-0.2.3-alpha.3
+$ export SEQC_VERSION="0.2.3-alpha.4"
+$ aws s3 cp s3://dp-lab-home/software/seqc-${SEQC_VERSION}.tar.gz .
+$ mkdir seqc-${SEQC_VERSION}
+$ tar xzf seqc-${SEQC_VERSION}.tar.gz -C seqc-${SEQC_VERSION}
+$ cd seqc-${SEQC_VERSION}
 ```
 
 If you run `tree`, you should see something like this:
