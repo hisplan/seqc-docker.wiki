@@ -46,9 +46,10 @@ $ tree
 ├── config
 │   └── jobs.template.yml
 ├── seqc-submit.sh
-└── seqc_submit_mjobs.py
+├── seqc_submit_mjobs.py
+└── show-ami-list.sh
 
-1 directory, 3 files
+1 directory, 4 files
 ```
 
 ## How to Submit Multiple Jobs (Multiple Samples)
