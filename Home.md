@@ -31,7 +31,7 @@ _Note that the steps described here are only tested on Mac._
 Download and decompress the package:
 
 ```bash
-$ export SEQC_VERSION="0.2.3-alpha.4"
+$ export SEQC_VERSION="0.2.3-alpha.5"
 $ aws s3 cp s3://dp-lab-home/software/seqc-${SEQC_VERSION}.tar.gz .
 $ mkdir seqc-${SEQC_VERSION}
 $ tar xzf seqc-${SEQC_VERSION}.tar.gz -C seqc-${SEQC_VERSION}
