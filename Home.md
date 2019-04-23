@@ -99,7 +99,7 @@ jobs:
 Note that you must specify which SEQC AMI (Amazon Machine Image) to use via `ami-id`. If you do not know the AMI ID, you can run `show-ami-list.sh`:
 
 ```bash
-$ show-ami-list.sh
+$ ./show-ami-list.sh
 [
     {
         "ID": "ami-00c05bcc1ff953f45",
