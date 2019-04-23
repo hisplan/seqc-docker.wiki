@@ -95,6 +95,26 @@ jobs:
     star-args: "runRNGseed=0"
 ```
 
+Note that you must specify which SEQC AMI (Amazon Machine Image) to use via `ami-id`. If you do not know the AMI ID, you can run `show-ami-list.sh`:
+
+```bash
+$ show-ami-list.sh
+[
+    {
+        "ID": "ami-00c05bcc1ff953f45",
+        "Name": "seqc-v0.2.3-alpha.4_a2"
+    },
+    {
+        "ID": "ami-06b2e3bd75eb42ea5",
+        "Name": "seqc-v0.2.3-alpha.4_a1"
+    },
+    {
+        "ID": "ami-06f02ebe4008b12cc",
+        "Name": "seqc-v0.2.3-alpha.4_a3"
+    }
+]
+```
+
 ### Job Submission
 
 ```bash
