@@ -105,6 +105,10 @@ $ show-ami-list.sh
         "Name": "seqc-v0.2.3-alpha.4_a2"
     },
     {
+        "ID": "ami-04905ac95e3edfa4e",
+        "Name": "seqc-v0.2.3-alpha.4_a4"
+    },
+    {
         "ID": "ami-06b2e3bd75eb42ea5",
         "Name": "seqc-v0.2.3-alpha.4_a1"
     },
