@@ -1,3 +1,5 @@
+_** This instruction applies to SEQC versions v0.2.3+_
+
 ## Prerequisite
 
 ### Docker
