@@ -130,3 +130,56 @@ $ python seqc_submit_mjobs.py \
     --config config/jobs.yml
 ```
 
+```
+./logs/jobs.001.log
+ami-id: ami-05fd54e8d80f2665f
+barcode-fastq: s3://seqc-public/test/ten_x_v2/barcode/
+barcode-files: s3://seqc-public/barcodes/ten_x_v2/flat/
+email: jaeyoung.chun@gmail.com
+genomic-fastq: s3://seqc-public/test/ten_x_v2/genomic/
+index: s3://seqc-public/genomes/hg38_long_polya/
+job: 1
+output-prefix: test1
+platform: ten_x_v2
+star-args: runRNGseed=0
+upload-prefix: s3://dp-lab-home/chunj/seqc-test/ten_x_v2/seqc-results/
+user-tags: Job:1,Project:00000,Sample:DEV_IGO_00001
+
+SEQC: 2019-04-24 18:03:26: Created new security group: sg-0bea8fd60b2706360 (name=SEQC-7236908).
+SEQC: 2019-04-24 18:03:27: Enabled ssh access via port 22 for security group sg-0bea8fd60b2706360
+SEQC: 2019-04-24 18:03:28: instance i-0684839987b018f94 created, waiting until running
+SEQC: 2019-04-24 18:03:44: instance i-0684839987b018f94 in running state
+SEQC: 2019-04-24 18:03:44: connecting to instance i-0684839987b018f94 via ssh
+SEQC: 2019-04-24 18:04:37: Formatting and mounting /dev/xvdf to /home/ec2-user
+SEQC: 2019-04-24 18:04:40: Successfully mounted new volume onto /home/ec2-user.
+SEQC: 2019-04-24 18:04:40: setting aws credentials.
+SEQC: 2019-04-24 18:06:12: SEQC setup complete.
+SEQC: 2019-04-24 18:06:12: instance login: ssh -i <path to your key file> ec2-user@18.232.114.70
+SEQC: 2019-04-24 18:06:12: connecting to instance i-0684839987b018f94 via ssh
+--
+./logs/jobs.002.log
+ami-id: ami-05fd54e8d80f2665f
+barcode-fastq: s3://seqc-public/test/ten_x_v2/barcode/
+barcode-files: s3://seqc-public/barcodes/ten_x_v2/flat/
+email: jaeyoung.chun@gmail.com
+genomic-fastq: s3://seqc-public/test/ten_x_v2/genomic/
+index: s3://seqc-public/genomes/hg38_long_polya/
+job: 2
+output-prefix: test2
+platform: ten_x_v2
+star-args: runRNGseed=0
+upload-prefix: s3://dp-lab-home/chunj/seqc-test/ten_x_v2/seqc-results/
+user-tags: Job:2,Project:00000,Sample:DEV_IGO_00002
+
+SEQC: 2019-04-24 18:06:24: Created new security group: sg-0dc16ec0bfe3c83cf (name=SEQC-2805718).
+SEQC: 2019-04-24 18:06:25: Enabled ssh access via port 22 for security group sg-0dc16ec0bfe3c83cf
+SEQC: 2019-04-24 18:06:26: instance i-0fb1b1a8ca8f9451e created, waiting until running
+SEQC: 2019-04-24 18:06:42: instance i-0fb1b1a8ca8f9451e in running state
+SEQC: 2019-04-24 18:06:42: connecting to instance i-0fb1b1a8ca8f9451e via ssh
+SEQC: 2019-04-24 18:07:39: Formatting and mounting /dev/xvdf to /home/ec2-user
+SEQC: 2019-04-24 18:07:42: Successfully mounted new volume onto /home/ec2-user.
+SEQC: 2019-04-24 18:07:42: setting aws credentials.
+SEQC: 2019-04-24 18:09:11: SEQC setup complete.
+SEQC: 2019-04-24 18:09:11: instance login: ssh -i <path to your key file> ec2-user@3.81.41.55
+SEQC: 2019-04-24 18:09:11: connecting to instance i-0fb1b1a8ca8f9451e via ssh
+```
