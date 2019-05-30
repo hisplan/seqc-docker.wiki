@@ -30,14 +30,15 @@ $ chmod 400 /path/my-key.pem
 
 _Note that the steps described here are only tested on Mac._
 
-Download and decompress the package:
+Run the following commands from your Bash terminal:
 
 ```bash
-$ export SEQC_VERSION="0.2.3-alpha.5"
-$ aws s3 cp s3://dp-lab-home/software/seqc-${SEQC_VERSION}.tar.gz .
-$ mkdir seqc-${SEQC_VERSION}
-$ tar xzf seqc-${SEQC_VERSION}.tar.gz -C seqc-${SEQC_VERSION}
-$ cd seqc-${SEQC_VERSION}
+export SEQC_VERSION="0.2.3-alpha.5"
+docker pull hisplan/seqc:${SEQC_VERSOIN}
+aws s3 cp s3://dp-lab-home/software/seqc-${SEQC_VERSION}.tar.gz .
+mkdir seqc-${SEQC_VERSION}
+tar xzf seqc-${SEQC_VERSION}.tar.gz -C seqc-${SEQC_VERSION}
+cd seqc-${SEQC_VERSION}
 ```
 
 If you run `tree`, you should see something like this:
