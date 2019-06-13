@@ -34,7 +34,7 @@ Run the following commands from your Bash terminal:
 
 ```bash
 export SEQC_VERSION="0.2.3-alpha.5"
-docker pull hisplan/seqc:${SEQC_VERSOIN}
+docker pull hisplan/seqc:${SEQC_VERSION}
 aws s3 cp s3://dp-lab-home/software/seqc-${SEQC_VERSION}.tar.gz .
 mkdir seqc-${SEQC_VERSION}
 tar xzf seqc-${SEQC_VERSION}.tar.gz -C seqc-${SEQC_VERSION}
