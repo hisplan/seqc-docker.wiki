@@ -125,6 +125,13 @@ $ ./show-ami-list.sh
 ]
 ```
 
+If you want to specify any of the SEQC parameters, you can add a new line to the job description using the same format. For example, to specify `--min-poly-t=0` and `--no-filter-low-coverage`, add the following two lines:
+
+```
+min-poly-t: "0"
+no-filter-low-coverage: ""
+```
+
 ### Job Submission
 
 ```bash
