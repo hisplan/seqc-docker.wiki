@@ -33,7 +33,7 @@ _Note that the steps described here are only tested on Mac._
 Run the following commands from your Bash terminal:
 
 ```bash
-export SEQC_VERSION="0.2.3-alpha.5"
+export SEQC_VERSION="0.2.4"
 docker pull hisplan/seqc:${SEQC_VERSION}
 aws s3 cp s3://dp-lab-home/software/seqc-${SEQC_VERSION}.tar.gz .
 mkdir seqc-${SEQC_VERSION}
@@ -101,32 +101,23 @@ jobs:
     star-args: "runRNGseed=0"
 ```
 
-Note that you must specify which SEQC AMI (Amazon Machine Image) to use via `ami-id`. If you do not know the AMI ID, you can run `show-ami-list.sh`. The recommended AMI (as of August 9, 2019) is `ami-05fd54e8d80f2665f`.
+Note that you must specify which SEQC AMI (Amazon Machine Image) to use via `ami-id`. If you do not know the AMI ID, you can run `show-ami-list.sh`. The recommended AMI (as of September 19, 2019) is `ami-0530a8e9d69e60500`.
 
 ```bash
 $ ./show-ami-list.sh
 [
     {
-        "ID": "ami-00c05bcc1ff953f45",
-        "Name": "seqc-v0.2.3-alpha.4_a2"
+        "ID": "ami-0530a8e9d69e60500",
+        "Name": "seqc-v0.2.4_a1"
     },
     {
         "ID": "ami-05fd54e8d80f2665f",
         "Name": "seqc-v0.2.3-alpha.5_a1"
-    },
-    {
-        "ID": "ami-06b2e3bd75eb42ea5",
-        "Name": "seqc-v0.2.3-alpha.4_a1"
-    },
-    {
-        "ID": "ami-06f02ebe4008b12cc",
-        "Name": "seqc-v0.2.3-alpha.4_a3"
     }
 ]
 ```
 
-If you want to specify any of the SEQC parameters, you can add a new line to the job description using the same format. For example, to specify `--min-poly-t=0` and `--no-filter-low-coverage`, add the following two lines:
-
+If you want to specify any of the SEQC parameters, you can add a new line to the job description using the same format. For example, to specify `--min-poly-t=0` and `--no-filter-low-coverage`, add the following two lines
 ```
 min-poly-t: "0"
 no-filter-low-coverage: ""
