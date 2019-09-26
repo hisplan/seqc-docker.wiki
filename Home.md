@@ -75,11 +75,10 @@ $ nano config/jobs.yml
 jobs:
   - job: 1
     ami-id: ${PLACE_AMI_ID_HERE}
-    instance-type: r5.2xlarge
     platform: ten_x_v2
     user-tags:
       Job: 1
-      Project: 00000
+      Project: 10178
       Sample: DEV_IGO_00001
     index: s3://seqc-public/genomes/hg38_long_polya/
     barcode-files: s3://seqc-public/barcodes/ten_x_v2/flat/
@@ -91,11 +90,10 @@ jobs:
     star-args: "runRNGseed=0"
   - job: 2
     ami-id: ${PLACE_AMI_ID_HERE}
-    instance-type: r5.2xlarge
     platform: ten_x_v2
     user-tags:
       Job: 2
-      Project: 00000
+      Project: 10178
       Sample: DEV_IGO_00002
     index: s3://seqc-public/genomes/hg38_long_polya/
     barcode-files: s3://seqc-public/barcodes/ten_x_v2/flat/
