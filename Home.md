@@ -77,7 +77,10 @@ jobs:
     ami-id: ${PLACE_AMI_ID_HERE}
     instance-type: r5.2xlarge
     platform: ten_x_v2
-    user-tags: "Job:1,Project:00000,Sample:DEV_IGO_00001"
+    user-tags:
+      Job: 1
+      Project: 00000
+      Sample: DEV_IGO_00001
     index: s3://seqc-public/genomes/hg38_long_polya/
     barcode-files: s3://seqc-public/barcodes/ten_x_v2/flat/
     genomic-fastq: s3://seqc-public/test/ten_x_v2/genomic/
@@ -90,7 +93,10 @@ jobs:
     ami-id: ${PLACE_AMI_ID_HERE}
     instance-type: r5.2xlarge
     platform: ten_x_v2
-    user-tags: "Job:2,Project:00000,Sample:DEV_IGO_00002"
+    user-tags:
+      Job: 2
+      Project: 00000
+      Sample: DEV_IGO_00002
     index: s3://seqc-public/genomes/hg38_long_polya/
     barcode-files: s3://seqc-public/barcodes/ten_x_v2/flat/
     genomic-fastq: s3://seqc-public/test/ten_x_v2/genomic/
