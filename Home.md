@@ -33,7 +33,7 @@ _Note that the steps described here are only tested on Mac._
 Run the following commands from your Bash terminal:
 
 ```bash
-export SEQC_VERSION="0.2.4"
+export SEQC_VERSION="0.2.5"
 docker pull hisplan/seqc:${SEQC_VERSION}
 aws s3 cp s3://dp-lab-home/software/seqc-${SEQC_VERSION}.tar.gz .
 mkdir seqc-${SEQC_VERSION}
