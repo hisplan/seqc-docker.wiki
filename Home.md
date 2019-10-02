@@ -115,14 +115,15 @@ $ ./show-ami-list.sh
         "Name": "seqc-v0.2.4_a1"
     },
     {
-        "ID": "ami-05fd54e8d80f2665f",
-        "Name": "seqc-v0.2.3-alpha.5_a1"
+        "ID": "ami-09f2c691634c6da80",
+        "Name": "seqc-v0.2.5_a1"
     }
 ]
 ```
 
-If you want to specify any of the SEQC parameters, you can add a new line to the job description using the same format. For example, to specify `--min-poly-t=0` and `--no-filter-low-coverage`, add the following two lines
-```
+If you want to specify any of the SEQC parameters, you can add a new line to the job description using the same format. For example, to specify `--min-poly-t=0` and `--no-filter-low-coverage`, add the following two lines:
+
+```yaml
 min-poly-t: "0"
 no-filter-low-coverage: ""
 ```
@@ -137,18 +138,6 @@ $ python seqc_submit_mjobs.py \
 
 ```
 ./logs/jobs.001.log
-ami-id: ami-05fd54e8d80f2665f
-barcode-fastq: s3://seqc-public/test/ten_x_v2/barcode/
-barcode-files: s3://seqc-public/barcodes/ten_x_v2/flat/
-email: jaeyoung.chun@gmail.com
-genomic-fastq: s3://seqc-public/test/ten_x_v2/genomic/
-index: s3://seqc-public/genomes/hg38_long_polya/
-job: 1
-output-prefix: test1
-platform: ten_x_v2
-star-args: runRNGseed=0
-upload-prefix: s3://dp-lab-home/chunj/seqc-test/ten_x_v2/seqc-results/
-user-tags: Job:1,Project:00000,Sample:DEV_IGO_00001
 
 SEQC: 2019-04-24 18:03:26: Created new security group: sg-0bea8fd60b2706360 (name=SEQC-7236908).
 SEQC: 2019-04-24 18:03:27: Enabled ssh access via port 22 for security group sg-0bea8fd60b2706360
@@ -163,18 +152,6 @@ SEQC: 2019-04-24 18:06:12: instance login: ssh -i <path to your key file> ec2-us
 SEQC: 2019-04-24 18:06:12: connecting to instance i-0684839987b018f94 via ssh
 --
 ./logs/jobs.002.log
-ami-id: ami-05fd54e8d80f2665f
-barcode-fastq: s3://seqc-public/test/ten_x_v2/barcode/
-barcode-files: s3://seqc-public/barcodes/ten_x_v2/flat/
-email: jaeyoung.chun@gmail.com
-genomic-fastq: s3://seqc-public/test/ten_x_v2/genomic/
-index: s3://seqc-public/genomes/hg38_long_polya/
-job: 2
-output-prefix: test2
-platform: ten_x_v2
-star-args: runRNGseed=0
-upload-prefix: s3://dp-lab-home/chunj/seqc-test/ten_x_v2/seqc-results/
-user-tags: Job:2,Project:00000,Sample:DEV_IGO_00002
 
 SEQC: 2019-04-24 18:06:24: Created new security group: sg-0dc16ec0bfe3c83cf (name=SEQC-2805718).
 SEQC: 2019-04-24 18:06:25: Enabled ssh access via port 22 for security group sg-0dc16ec0bfe3c83cf
@@ -187,4 +164,72 @@ SEQC: 2019-04-24 18:07:42: setting aws credentials.
 SEQC: 2019-04-24 18:09:11: SEQC setup complete.
 SEQC: 2019-04-24 18:09:11: instance login: ssh -i <path to your key file> ec2-user@3.81.41.55
 SEQC: 2019-04-24 18:09:11: connecting to instance i-0fb1b1a8ca8f9451e via ssh
+```
+
+## Single-Nucleus RNA Sequencing
+
+Everything is the same except the following three lines in YAML:
+
+For human (hg38):
+
+```yaml
+  index: s3://seqc-public/genomes/hg38_long_polya_snRNAseq/
+  filter-mode: snRNA-seq
+  max-insert-size: 2304700
+```
+
+For mouse (mm38):
+
+```yaml
+  index: s3://seqc-public/genomes/mm38_long_polya_snRNAseq/
+  filter-mode: snRNA-seq
+  max-insert-size: 2304700
+```
+
+### Human
+
+```yaml
+jobs:
+- job: 1
+  ami-id: ami-09f2c691634c6da80
+  platform: ten_x_v3
+  user-tags:
+    Job: 1
+    Project: Project_10218
+    Sample: 1457_RA19-10_25-1_noFACS_P31_IGO_10218_12
+  index: s3://seqc-public/genomes/hg38_long_polya_snRNAseq/
+  barcode-files: s3://seqc-public/barcodes/ten_x_v3/flat/
+  genomic-fastq: s3://dp-lab-data/sc-seq/Project_10218/RA19-10_25-1_noFACS/genomic/
+  barcode-fastq: s3://dp-lab-data/sc-seq/Project_10218/RA19-10_25-1_noFACS/barcode/
+  upload-prefix: s3://dp-lab-data/sc-seq/Project_10218/RA19-10_25-1_noFACS/seqc-results/
+  output-prefix: 1457_RA19-10_25-1_noFACS_P31_IGO_10218_12
+  email: jaeyoung.chun@gmail.com
+  star-args: runRNGseed=0
+  instance-type: r5.2xlarge
+  filter-mode: snRNA-seq
+  max-insert-size: 2304700
+```
+
+### Mouse
+
+```yaml
+jobs:
+- job: 1
+  ami-id: ami-09f2c691634c6da80
+  platform: ten_x_v3
+  user-tags:
+    Job: 1
+    Project: Project_10218
+    Sample: 1457_RA19-10_25-1_noFACS_P31_IGO_10218_12
+  index: s3://seqc-public/genomes/mm38_long_polya_snRNAseq/
+  barcode-files: s3://seqc-public/barcodes/ten_x_v3/flat/
+  genomic-fastq: s3://dp-lab-data/sc-seq/Project_10218/RA19-10_25-1_noFACS/genomic/
+  barcode-fastq: s3://dp-lab-data/sc-seq/Project_10218/RA19-10_25-1_noFACS/barcode/
+  upload-prefix: s3://dp-lab-data/sc-seq/Project_10218/RA19-10_25-1_noFACS/seqc-results/
+  output-prefix: 1457_RA19-10_25-1_noFACS_P31_IGO_10218_12
+  email: jaeyoung.chun@gmail.com
+  star-args: runRNGseed=0
+  instance-type: r5.2xlarge
+  filter-mode: snRNA-seq
+  max-insert-size: 4434881
 ```
