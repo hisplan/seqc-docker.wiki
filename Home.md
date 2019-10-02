@@ -1,4 +1,4 @@
-_** This instruction applies to SEQC versions v0.2.3+_
+_** This instruction applies to SEQC v0.2.5_
 
 ## Prerequisite
 
